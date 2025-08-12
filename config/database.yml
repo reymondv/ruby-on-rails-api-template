@@ -16,6 +16,9 @@ development:
 test:
   <<: *default
   database: my_api_test
+  username: <%= ENV.fetch("POSTGRES_USER") %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD", "") %>
+  host: <%= ENV.fetch("POSTGRES_HOST", "db") %>
 
 production:
   <<: *default
